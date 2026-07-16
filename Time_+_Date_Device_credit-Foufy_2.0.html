@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Horloge Locale
+  </title>
+  <style>
+   /* --- CSS : Le Design --- */
+        body {
+            background: linear-gradient(135deg, #1e1e2f, #252540); /* Fond sombre dégradé */
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Prend toute la hauteur de l'écran */
+            margin: 0;
+        }
+
+        .clock-container {
+            background-color: rgba(255, 255, 255, 0.1); /* Fond semi-transparent */
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            backdrop-filter: blur(10px); /* Effet de flou moderne */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #date {
+            font-size: 1.5rem;
+            color: #a0a0ff; /* Couleur bleu clair pour la date */
+            margin-bottom: 10px;
+            text-transform: capitalize; /* Met la majuscule au jour automatiquement */
+            font-weight: 300;
+        }
+
+        #time {
+            font-size: 4rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(160, 160, 255, 0.6); /* Effet néon */
+        }
+    .credit { position: fixed; bottom: 10px; right: 10px; font-size: 12px; color: #666; z-index: 1000; }
+  </style>
+ </head>
+ <body>
+  <div class="clock-container">
+   <div id="date">
+    Chargement...
+   </div>
+   <div id="time">
+    --:--:--
+   </div>
+  </div>
+  <script>
+   /* --- JavaScript : La Logique --- */
+        function updateClock() {
+            // Créer un objet Date (basé sur l'heure de ton PC)
+            const now = new Date();
+
+            // Options pour formater la date en français
+            const dateOptions = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+
+            // Récupérer la date et l'heure formatées
+            const dateString = now.toLocaleDateString('fr-FR', dateOptions);
+            const timeString = now.toLocaleTimeString('fr-FR');
+
+            // Mettre à jour le HTML
+            document.getElementById('date').innerText = dateString;
+            document.getElementById('time').innerText = timeString;
+        }
+
+        // Lancer la fonction une première fois immédiatement
+        updateClock();
+
+        // Relancer la fonction chaque seconde (1000 millisecondes)
+        setInterval(updateClock, 1000);
+  </script>
+  <a class="credit">
+   Crédit HTML : Foufy_2.0
+   <a>
+   </a>
+  </a>
+ </body>
+</html>
